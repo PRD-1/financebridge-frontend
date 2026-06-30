@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="fb-card onboarding-form">
+    <h1>Personal Information</h1>
+    <p class="form-subtitle">Bitte geben Sie Ihre persönlichen Daten an.</p>
+
+    <form [formGroup]="personalInfoForm">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label class="form-label">Bevorzugter Name</label>
+          <input class="form-control" type="text" formControlName="bevorzugterName">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Geburtsdatum</label>
+          <input class="form-control" type="date" formControlName="geburtsdatum">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Staatsangehörigkeit</label>
+          <input class="form-control" type="text" formControlName="nationalitaet">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Telefonnummer</label>
+          <input class="form-control" type="tel" formControlName="telefonnummer">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ausweis Typ</label>
+          <input class="form-control" type="text" formControlName="ausweisTyp">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ausweis Nummer</label>
+          <input class="form-control" type="text" formControlName="ausweisNummer">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-secondary" type="button">Zurück</button>
+        <button class="btn-primary" (click)="submit()" type="submit">Weiter</button>
+      </div>
+    </form>
+  </div>
+</div>
