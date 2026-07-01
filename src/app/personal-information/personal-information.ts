@@ -12,7 +12,6 @@ import {ActivatedRoute, Router} from '@angular/router';
 })
 export class PersonalInformation implements OnInit  {
 
-  customerId: string | null = null;
   constructor(private httpClient: HttpClient, private activatedRoute: ActivatedRoute, private router: Router) {}
 
   personalInfoForm = new FormGroup({
@@ -24,14 +23,19 @@ export class PersonalInformation implements OnInit  {
     ausweisNummer : new FormControl('', Validators.required)
   });
 
+  token: string | null = null;
   ngOnInit() {
-    this.customerId = this.activatedRoute.snapshot.queryParamMap.get('customerId');
+    this.token = this.activatedRoute.snapshot.queryParamMap.get('token');
   }
 
   submit() {
-    this.httpClient.post(`http://localhost:8081/financebridge/personalInformation/${this.customerId}`, this.personalInfoForm.value).subscribe((response) => {
+    const headers = { 'Authorization': `Bearer ${this.token}` };
+    this.httpClient.post(
+      `http://localhost:8081/financebridge/personalInformation`,
+      this.personalInfoForm.value,
+      { headers }
+    ).subscribe(() => {
       this.router.navigate(['/thank-you'], { queryParams: { type: 'information' } });
     });
-
   }
 }
