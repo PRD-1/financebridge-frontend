@@ -1,59 +1,46 @@
-# FinancebridgeFrontend
+# FinanceBridge AG — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.16.
+Angular 19 onboarding UI for FinanceBridge AG, a fantasy German private bank.
 
-## Development server
+## What This Is
 
-To start a local development server, run:
+The customer-facing onboarding interface connecting to the FinanceBridge AG Spring Boot backend. Built with reactive forms, JWT token handling, and a navy/gold brand design system.
+
+## Customer Journey
+
+1. Customer visits the Welcome page and fills out the interest form
+2. Backend saves the customer and sends a branded email with a signed JWT link
+3. Customer clicks the link, lands on the Personal Information page
+4. JWT token is read from the URL and sent via Authorization Bearer header
+5. Backend validates the token, saves personal information, sends confirmation email
+6. Customer is redirected to the Thank You page with a contextual message
+
+## Features
+
+- Reactive Forms with validation
+- HttpClient connected to Spring Boot REST API
+- JWT token sent as Authorization Bearer header
+- Three-page routing: Welcome, Personal Information, Thank You
+- Optional preferred name, confirmation email addressed personally
+- Navy and gold brand design system
+
+## Stack
+
+- Angular 19
+- TypeScript
+- Reactive Forms
+- HttpClient
+- Angular Router
+
+## Running Locally
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Ensure the backend is running on port 8081.
 
-## Code scaffolding
+## Backend Repository
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+https://github.com/PRD-1/financebridge-ag
