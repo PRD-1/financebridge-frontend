@@ -26,7 +26,7 @@ export class Welcome {
     email : new FormControl('', Validators.required)
   });
   goToNextStep() {
-    this.httpClient.post("http://localhost:8081/financebridge/interest", this.interestInfoForm.value).subscribe((response) => {
+    this.httpClient.post("http://localhost:8081/api/financebridge/interest", this.interestInfoForm.value).subscribe((response) => {
       this.router.navigate(['/thank-you'], {queryParams: {type: 'interest'}});
     });
 }
