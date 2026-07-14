@@ -31,7 +31,7 @@ export class PersonalInformation implements OnInit  {
   submit() {
     const headers = { 'Authorization': `Bearer ${this.token}` };
     this.httpClient.post(
-      `http://localhost:8081/financebridge/personalInformation`,
+      `http://localhost:8081/api/financebridge/personalInformation`,
       this.personalInfoForm.value,
       { headers }
     ).subscribe(() => {
